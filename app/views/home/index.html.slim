@@ -3,6 +3,8 @@
 main.w-full.mx-auto.lg:flex-row-reverse.lg:flex class="h-[calc(100vh-65px)] max-w-[1980px]"
 
   #map.bg-white.h-4/6.lg:h-full.lg:basis-9/12 data-controller='map' data-map-target='map' data-map-spot-outlet='.spot_marker' data-action='click->map#createNewSpotMarker click->map#deleteSpotMenu' data-mapbox-access-token="#{@mapbox_access_token}" data-mapbox-style="#{@mapbox_style}"
+    - if @mapbox_access_token.blank? || @mapbox_style.blank?
+      p role='status' 地図の設定が未完了です。
 
   aside.bg-neutral.mr-0.5.p-3.lg:basis-3/12.lg:h-full data-side-menu-map-outlet='#map' class="min-w-[20rem] h-[40rem]"
     = turbo_frame_tag 'side_menu' do

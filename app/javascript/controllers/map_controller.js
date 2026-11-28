@@ -9,6 +9,8 @@ export default class extends Controller {
   };
 
   connect() {
+    if (!this.mapTarget.dataset.mapboxAccessToken || !this.mapTarget.dataset.mapboxStyle) return;
+
     mapboxgl.accessToken = this.mapTarget.dataset.mapboxAccessToken;
     this.mapTarget.mapbox = new mapboxgl.Map({
       container: "map",
