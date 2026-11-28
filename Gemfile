@@ -41,7 +41,6 @@ end
 group :development do
   gem 'bullet'
   gem 'dockerfile-rails'
-  gem 'html2slim'
   gem 'letter_opener_web'
   gem 'web-console'
 end
