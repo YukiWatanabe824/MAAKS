@@ -92,7 +92,7 @@ class SpotsController < ApplicationController
   end
 
   def get_address(lng, lat)
-    access_token = Rails.application.credentials.mapbox.access_token
+    access_token = ENV['MAPBOX_ACCESS_TOKEN'].presence || Rails.application.credentials.dig(:mapbox, :access_token)
 
     uri = URI.parse('https://api.mapbox.com')
 

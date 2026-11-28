@@ -15,7 +15,7 @@ class HomeController < ApplicationController
   private
 
   def set_mapbox
-    @mapbox_access_token = Rails.application.credentials.mapbox.access_token
-    @mapbox_style = Rails.application.credentials.mapbox.style
+    @mapbox_access_token = ENV['MAPBOX_ACCESS_TOKEN'].presence || Rails.application.credentials.dig(:mapbox, :access_token)
+    @mapbox_style = ENV['MAPBOX_STYLE'].presence || Rails.application.credentials.dig(:mapbox, :style)
   end
 end
